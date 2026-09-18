@@ -11,6 +11,7 @@
         #+clasp #:clasp-cltl2
         #+ecl #:si
         #+abcl #:lisp
+        #+dotcl #:dotcl-cltl2
         #+lispworks #:hcl)
   #+allegro (:import-from #:excl #:compiler-let)
   #+allegro (:import-from #:system
