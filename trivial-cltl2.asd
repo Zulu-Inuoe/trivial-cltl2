@@ -5,4 +5,4 @@
   :license "LLGPL"
   :components ((:file "cltl2")
                (:file "allegro" :if-feature :allegro)
-               (:file "clamiga" :if-feature :cl-amiga)))
+               (:file "amilisp" :if-feature :amilisp)))

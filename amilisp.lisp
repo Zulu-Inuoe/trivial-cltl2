@@ -1,12 +1,12 @@
-;;;; clamiga.lisp — CLtL2 compatibility layer for CL-Amiga.
+;;;; amilisp.lisp — CLtL2 compatibility layer for AmiLisp.
 ;;;;
 ;;;; trivial-cltl2 delegates every name to an implementation package
-;;;; (sb-cltl2, ccl, hcl, ...).  CL-Amiga has no such package — its
+;;;; (sb-cltl2, ccl, hcl, ...).  AmiLisp has no such package — its
 ;;;; compiler does not expose a reified lexical environment — so this
 ;;;; file provides minimal implementations that satisfy the actual
 ;;;; callers in the ecosystem (trivia, serapeum), documenting where
 ;;;; each one diverges from AMOP/CLtL2 semantics.  Loaded only under
-;;;; #+cl-amiga (see trivial-cltl2.asd :if-feature).
+;;;; #+amilisp (see trivial-cltl2.asd :if-feature).
 
 (in-package #:trivial-cltl2)
 
@@ -35,7 +35,7 @@ returned by DECLARATION-INFORMATION when no env-local value is known.")
 handler called at declaration-processing time.  The handler takes the
 declaration specifier and a (stubbed) environment and returns two
 values: a disposition (:VARIABLE / :FUNCTION / :DECLARE / :BIND) and
-a payload.  On CL-Amiga the environment argument is always NIL and
+a payload.  On AmiLisp the environment argument is always NIL and
 payloads are stashed globally, not lexically — users whose logic
 depends on lexical scoping should guard with FBOUNDP and provide a
 fallback."
@@ -109,7 +109,7 @@ ENV.  We answer for globally fbound names only."
   "CLtL2 §8.5: return a new environment extending ENV.  We have no
 reified env type, so the returned value is ENV itself — augmentations
 are silently discarded.  Callers that rely on AUGMENT-ENVIRONMENT for
-correctness cannot be supported on CL-Amiga; this stub exists so
+correctness cannot be supported on AmiLisp; this stub exists so
 libraries that call it defensively (often followed by PARSE-MACRO /
 ENCLOSE) keep loading."
   (declare (ignore variable symbol-macro function macro))
